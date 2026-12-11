@@ -61,14 +61,14 @@ let
   # (Snapmaker_Orca_Linux_ubuntu_*.zip, as in v2.3.3) - unwrap only the zip case,
   # since update-snapmaker-orca.sh accepts either asset.
   snapmaker-orca = let
-    url = "https://github.com/Snapmaker/OrcaSlicer/releases/download/v2.4.1/Snapmaker_Orca_Linux_AppImage_Ubuntu2404_V2.4.1.AppImage";
+    url = "https://github.com/Snapmaker/OrcaSlicer/releases/download/v2.4.2/Snapmaker_Orca_Linux_ubuntu_2404_V2.4.2.AppImage";
     fetched = pkgs.fetchurl {
       inherit url;
-      sha256 = "01ncsabzld7iw5nr88cprsvz73yjaly8fnpwrmxs58q45pi1fl9b";
+      sha256 = "0n3vy0v0x4ccizzqrq1z3mgggnl8qfpnsd6nxl8hj1zq0gb0y2ma";
     };
   in mkSlicer {
     pname = "snapmaker-orca";
-    version = "2.4.1";
+    version = "2.4.2";
     desktopName = "Snapmaker Orca";
     src =
       if lib.hasSuffix ".zip" url then
