@@ -12,10 +12,9 @@
         extensions = import ./vscode-extensions.nix pkgs;
 
         userSettings = {
-          # The extension's bundled `claude` binary is dynamically linked and
-          # does not run on NixOS; point it at the nix-built CLI from
-          # pkgs-unstable.claude-code instead.
-          "claudeCode.claudeProcessWrapper" = "/run/current-system/sw/bin/claude";
+          # No claudeProcessWrapper: the extension runs its bundled `claude`
+          # through nix-ld (modules/mavnezz/dev.nix), so CLI and extension
+          # versions always match.
 
           # Skip the welcome/getting-started page on startup.
           "workbench.startupEditor" = "none";

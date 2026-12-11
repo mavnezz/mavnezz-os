@@ -92,6 +92,11 @@ in
       pkgs-unstable.claude-code
     ];
 
+    # Let editor extensions run their bundled generic-Linux binaries. The
+    # Claude Code extension in VSCodium uses its own `claude`, which always
+    # matches the extension version (Open VSX updates faster than nixpkgs).
+    programs.nix-ld.enable = true;
+
     # Reach the dev VM by its .local name for SSH / VS Code Remote-SSH. A
     # networking.hosts (/etc/hosts) entry would NOT work: nss-mdns'
     # "mdns4_minimal [NOTFOUND=return]" intercepts *.local before files is
