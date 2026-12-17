@@ -10,15 +10,6 @@
       url = "github:nix-community/home-manager/release-26.05";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-
-    # Parametric 3D CAD (pure Rust). Not in nixpkgs; upstream ships a flake with
-    # a real package output, so we consume it directly.
-    # Disabled: no binary cache, every update rebuilt it from source (~1-2 h).
-    # Re-enable once it is in nixpkgs (see modules/mavnezz/craft-apps.nix).
-    # solidcraft = {
-    #   url = "github:tangency-labs/solidcraft";
-    #   inputs.nixpkgs.follows = "nixpkgs-unstable";
-    # };
   };
 
   outputs = { nixpkgs, nixpkgs-unstable, home-manager, ... } @ inputs:
