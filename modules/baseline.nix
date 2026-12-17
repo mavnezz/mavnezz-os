@@ -144,6 +144,13 @@ in
       upower.enable = true;
       power-profiles-daemon.enable = true;
       udisks2.enable = true; # gnome-disks backend
+      # USB drives: cap their share of the write-back cache at 64 MiB. By default
+      # ~3.5 GB of a copy can sit in RAM, so the file manager reports it done long
+      # before the stick has it and ejecting then blocks on the flush.
+      # strict_limit applies the cap at once, not only past the global threshold.
+      udev.extraRules = ''
+        ACTION=="add|change", SUBSYSTEM=="block", ENV{DEVTYPE}=="disk", ENV{ID_BUS}=="usb", ATTR{bdi/strict_limit}="1", ATTR{bdi/max_bytes}="67108864"
+      '';
       pipewire = {
         enable = true;
         pulse.enable = true;
