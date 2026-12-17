@@ -73,6 +73,8 @@ in
       (python3.withPackages (ps: with ps; [ requests configobj ]))
       # IoT / ESP32
       platformio
+      # Raspberry Pi: flash OS images to SD cards
+      rpi-imager
       # Cloud
       (azure-cli.withExtensions [ azure-cli.extensions.azure-devops ])
       # Container ergonomics
