@@ -29,7 +29,8 @@ in
       photocraft # Photoshop
     ]) ++ [
       # Parametric 3D CAD (Fusion/SolidWorks-like), built from its own flake.
-      inputs.solidcraft.packages.${pkgs.stdenv.hostPlatform.system}.default
+      # Disabled until a prebuilt package exists (see the solidcraft input in flake.nix).
+      # inputs.solidcraft.packages.${pkgs.stdenv.hostPlatform.system}.default
       # Email client with calendar and contacts (beta).
       (pkgs.callPackage ../../pkgs/mailcraft/package.nix { })
     ];

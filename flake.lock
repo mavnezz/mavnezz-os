@@ -90,28 +90,7 @@
         "home-manager": "home-manager",
         "nixos-hardware": "nixos-hardware",
         "nixpkgs": "nixpkgs_2",
-        "nixpkgs-unstable": "nixpkgs-unstable",
-        "solidcraft": "solidcraft"
-      }
-    },
-    "solidcraft": {
-      "inputs": {
-        "nixpkgs": [
-          "nixpkgs-unstable"
-        ]
-      },
-      "locked": {
-        "lastModified": 1796980585,
-        "narHash": "sha256-qR1dSOuH+CKJeo5hoJUPW59QyhJEHXmQPYq+zgS4VZo=",
-        "owner": "tangency-labs",
-        "repo": "solidcraft",
-        "rev": "48b6ca7009b44da2075451a6f66d2760811f32c6",
-        "type": "github"
-      },
-      "original": {
-        "owner": "tangency-labs",
-        "repo": "solidcraft",
-        "type": "github"
+        "nixpkgs-unstable": "nixpkgs-unstable"
       }
     }
   },
