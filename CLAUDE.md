@@ -79,7 +79,7 @@ dcli trim
 4. `home/niri.nix` selects the per-host Niri KDL config based on `hostName`
 
 ### Flake Configuration (`flake.nix`)
-- Inputs: `nixpkgs` 25.11, `nixpkgs-unstable`, `home-manager`, `nixos-hardware`, `noctalia`
+- Inputs: `nixpkgs` 25.11, `nixpkgs-unstable`, `home-manager`, `nixos-hardware`
 - Creates host configurations using the `mkWorkstation` helper function
 - Hosts: `homework`, `work`
 
@@ -162,4 +162,4 @@ mavnezz-os includes a custom CLI utility (`dcli`) for system management:
 
 - Uses NixOS 25.11 stable with `nixpkgs-unstable` for select packages
 - Home-manager for user environment management
-- Noctalia shell (via the `noctalia` flake input) for the desktop UI
+- Noctalia shell (`noctalia` from `nixpkgs-unstable`, prebuilt in the binary cache) for the desktop UI

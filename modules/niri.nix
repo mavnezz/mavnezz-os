@@ -2,7 +2,7 @@
   config,
   lib,
   pkgs,
-  inputs,
+  pkgs-unstable,
   ...
 }:
 let
@@ -21,7 +21,8 @@ in
     };
 
     environment.systemPackages = with pkgs; [
-      inputs.noctalia.packages.${pkgs.stdenv.hostPlatform.system}.default
+      # Noctalia v5 from nixpkgs-unstable: prebuilt on cache.nixos.org (26.05 lags far behind).
+      pkgs-unstable.noctalia
       xwayland-satellite
       tokyonight-gtk-theme
       swayimg
