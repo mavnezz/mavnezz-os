@@ -27,6 +27,12 @@ in
       };
     };
 
+    # nixpkgs' libvirtd module always puts cloud-hypervisor on virtchd's PATH,
+    # and cloud-hypervisor 53.1 is marked insecure (GHSA-v7p5-939x-236r).
+    # Only QEMU/KVM is used here, so mask the Cloud Hypervisor daemon instead
+    # of permitting the insecure package. Drop this once nixpkgs ships a fix.
+    systemd.services.virtchd.enable = false;
+
     services = {
       qemuGuest.enable = true;
       spice-vdagentd.enable = true;
